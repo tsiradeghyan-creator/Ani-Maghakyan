@@ -5,8 +5,8 @@
 ## Ինչ կա կայքում
 
 - հայերեն հիմնական էջ, առանձին անգլերեն և ռուսերեն URL-ներ
-- 47 նախագծի որոնում և ձևաչափային ֆիլտրեր
-- 159 էջ՝ երեք լեզվով, ներառյալ նախագծերը, գրքերը, կենսագրությունը և մամուլը
+- 48 նախագծի որոնում և ձևաչափային ֆիլտրեր
+- 186 էջ՝ երեք լեզվով, ներառյալ նախագծերը, գրքերը, կենսագրությունը և մամուլը
 - WebSite, Person, Organization, ProfilePage և ItemList JSON-LD entity graph
 - canonical, hreflang, Open Graph, X card, sitemap և robots
 - հրապարակային աղբյուրների ու հաստատումների առանձին բաժին
@@ -32,7 +32,7 @@ Repository-ն project site լինելու դեպքում canonical URL-ը և ass
 3. Ցանկության դեպքում Yandex verification արժեքը պահեք որպես `YANDEX_SITE_VERIFICATION`։
 4. Նոր push արեք և երկու համակարգերում submit արեք հրապարակված `sitemap.xml`-ը։
 
-Workflow-ն յուրաքանչյուր հաջող deploy-ից հետո 159 URL-ն ուղարկում է IndexNow-ին։ Սա կարող է օգնել Bing-ին և մասնակցող համակարգերին հայտնաբերել փոփոխությունները, բայց չի երաշխավորում ինդեքսավորում կամ դիրք։
+Workflow-ն յուրաքանչյուր հաջող deploy-ից հետո 186 URL է ուղարկում IndexNow-ին։ Սա կարող է օգնել Bing-ին և մասնակցող համակարգերին հայտնաբերել փոփոխությունները, բայց չի երաշխավորում ինդեքսավորում կամ դիրք։
 
 GitHub project site-ի `robots.txt`-ը գտնվում է ենթապանակում և չի կառավարում ամբողջ հոսթի crawling-ը։ Sitemap-ը ուղարկեք անմիջապես Search Console և Bing Webmaster Tools․ [Google-ի robots.txt կանոնները](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec), [sitemap ուղարկելու ուղեցույցը](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)։
 

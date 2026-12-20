@@ -19,7 +19,15 @@ for (const locale of ['hy', 'en', 'ru']) {
     // The exported canonical retains the deployment prefix on GitHub Pages.
     const basePath = new URL(doc.querySelector('link[rel="canonical"]').href).pathname.slice(0, -(path.length + 1));
     try {
+      window.matchMedia = () => ({ matches: true });
+      window.scrollTo = () => {};
       window.eval(interaction);
+      const skip = doc.querySelector('.skip-link');
+      skip.focus();
+      skip.click();
+      assert.equal(window.location.hash, '#main-content');
+      assert.equal(doc.activeElement, doc.querySelector('main'), 'skip transfers keyboard focus past navigation');
+
       assert.deepEqual([...doc.querySelectorAll('[data-selected-project]')].map((el) => el.dataset.selectedProject), selected);
       for (const slug of selected) {
         const card = doc.querySelector(`[data-selected-project="${slug}"]`);
