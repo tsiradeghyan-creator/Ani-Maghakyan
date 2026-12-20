@@ -1,3 +1,4 @@
+import { projects } from "./seo-page-data.mjs";
 import { pageUpdatedIso } from "../lib/site-copy.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -58,7 +59,7 @@ const llms = `# Ani Maghakyan
 - Armenian: ${siteUrl || "https://ani-maghakian.github.io/Ani-Maghakyan"}/
 - English: ${siteUrl || "https://ani-maghakian.github.io/Ani-Maghakyan"}/en/
 - Russian: ${siteUrl || "https://ani-maghakian.github.io/Ani-Maghakyan"}/ru/
-- Scope: 47 projects, 2,300+ listed episodes, film, television, stage and children's work
+- Scope: ${projects.length} projects, 2,300+ listed episodes, film, television, stage and children's work
 - Current 2026 project: Mi Gexecik Or (Մի գեղեցիկ օր)
 - IMDb: https://www.imdb.com/name/nm9250160/
 - KinoPoisk: https://www.kinopoisk.ru/name/5444828/

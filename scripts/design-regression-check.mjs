@@ -12,7 +12,9 @@ for (const url of urls) {
   assert([...document.querySelectorAll('script[src]')].some((el) => new URL(el.src, url).pathname.endsWith('/design-interactions.js')), url);
   assert(!document.querySelector('link[href$="/inner-pages.css"]'), url);
   for (const el of document.querySelectorAll('img[src^="/"]')) {
-    const source = el.getAttribute('src').replace(prefix, '');
+    const { pathname } = new URL(el.getAttribute('src'), url);
+    assert(pathname.startsWith(prefix), `${url}: image is outside ${prefix}: ${pathname}`);
+    const source = pathname.slice(prefix.length);
     assert(existsSync(`${base}/${source}`), `${url}: ${source}`);
   }
 }

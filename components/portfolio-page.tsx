@@ -57,6 +57,7 @@ function interactionScript(locale: Locale) {
       const target = document.getElementById(targetId);
       if (!target) return;
       const top = targetId === 'top' ? 0 : Math.max(0, window.scrollY + target.getBoundingClientRect().top - headerOffset());
+      if (targetId === 'main-content') target.focus({ preventScroll: true });
       window.history.pushState(null, '', '#' + targetId);
       window.scrollTo({ top, left: 0, behavior: "auto" });
     }
@@ -232,7 +233,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
         </details>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="landscape-hero" aria-labelledby="hero-title">
           <div className="landscape-copy">
             <h1 id="hero-title">{homeHero[locale].heading}</h1>

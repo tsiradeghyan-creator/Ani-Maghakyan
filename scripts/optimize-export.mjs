@@ -1,11 +1,9 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { projects } from './seo-page-data.mjs';
 
 const root = resolve('dist/client');
 let optimized = 0;
-const projectKinds = new Map(projects.map((project) => [String(project.id), project.kind]));
 const filterKinds = ['all', 'series', 'film', 'stage', 'children'];
 const homePaths = new Set([
   resolve(root, 'index.html'),
@@ -58,7 +56,7 @@ function stripEmbeddedHeroPayload(css) {
 
 function addStaticInteractionHooks(html) {
   let filterIndex = 0;
-  let result = html.replace(
+  return html.replace(
     /<button\b([^>]*\bclass=["'][^"']*\bfilter-button\b[^"']*["'][^>]*)>/gi,
     (match, attrs) => {
       const kind = filterKinds[filterIndex++] ?? 'all';
@@ -67,13 +65,6 @@ function addStaticInteractionHooks(html) {
         : `<button${attrs} data-filter="${kind}">`;
     },
   );
-
-  result = result.replace(/<tr id="project-(\d+)"/g, (match, id) => {
-    const kind = projectKinds.get(id);
-    return kind ? `<tr id="project-${id}" data-kind="${kind}"` : match;
-  });
-
-  return result;
 }
 
 function optimizeHomepage(html) {

@@ -70,6 +70,7 @@
     const top = href === '#top'
       ? 0
       : Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    if (target.id === 'main-content') target.focus({ preventScroll: true });
     history.pushState(null, '', href);
     window.scrollTo({ top, left: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     anchor.closest('details')?.removeAttribute('open');

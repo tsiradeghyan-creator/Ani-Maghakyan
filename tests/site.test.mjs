@@ -38,6 +38,27 @@ test("exports all localized pages with valid structured data", async () => {
   }
 });
 
+test("project rows, discovery metadata and documented totals match the export", async () => {
+  const llms = await readFile("dist/client/llms.txt", "utf8");
+  const sitemap = await readFile("dist/client/sitemap.xml", "utf8");
+  const readme = await readFile("README.md", "utf8");
+  const pageCount = (sitemap.match(/<loc>/g) ?? []).length;
+  assert.ok(llms.includes(`- Scope: ${seoProjects.length} projects,`));
+  assert.ok(readme.includes(`${seoProjects.length} նախագծի`));
+  assert.ok(readme.includes(`${pageCount} էջ`));
+  assert.ok(readme.includes(`${pageCount} URL`));
+
+  for (const page of pages) {
+    // DOM parsers collapse duplicate attributes, so check the raw opening tags.
+    const html = await readFile(page.path, "utf8");
+    const rows = html.match(/<tr\b[^>]*\bdata-project-row\b[^>]*>/g) ?? [];
+    assert.equal(rows.length, seoProjects.length, page.path);
+    for (const row of rows) {
+      assert.equal((row.match(/\sdata-kind=/g) ?? []).length, 1, row);
+    }
+  }
+});
+
 test("exports crawl and sharing assets", async () => {
   for (const path of [
     "dist/client/robots.txt",
